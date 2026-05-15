@@ -1,0 +1,233 @@
+/* KI5IZA.COM - Web 1.0 Style */
+
+body {
+    background-color: #000033;
+    background-image: url('images/bg_tile.gif');
+    color: #00FF00;
+    font-family: "Courier New", Courier, monospace;
+    margin: 0;
+    padding: 0;
+}
+
+marquee {
+    background-color: #FF0000;
+    color: #FFFF00;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 4px;
+    border-top: 2px solid #FFFF00;
+    border-bottom: 2px solid #FFFF00;
+}
+
+#main-table {
+    width: 780px;
+    margin: 0 auto;
+    border: 3px solid #00FF00;
+    background-color: #000022;
+}
+
+#header {
+    background-color: #000066;
+    text-align: center;
+    padding: 10px;
+    border-bottom: 3px solid #00FF00;
+}
+
+#header h1 {
+    font-size: 48px;
+    color: #FFFF00;
+    text-shadow: 3px 3px #FF0000;
+    margin: 0;
+    letter-spacing: 6px;
+    font-family: "Courier New", Courier, monospace;
+}
+
+#header h2 {
+    color: #00FFFF;
+    font-size: 16px;
+    margin: 4px 0 0 0;
+    letter-spacing: 3px;
+}
+
+#navbar {
+    background-color: #003300;
+    padding: 6px;
+    text-align: center;
+    border-bottom: 2px solid #00FF00;
+}
+
+#navbar a {
+    color: #00FF00;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 4px 12px;
+    border: 1px solid #00FF00;
+    margin: 0 4px;
+    background-color: #001100;
+    display: inline-block;
+}
+
+#navbar a:hover {
+    background-color: #00FF00;
+    color: #000000;
+}
+
+#sidebar {
+    width: 180px;
+    vertical-align: top;
+    padding: 10px;
+    border-right: 2px dashed #00FF00;
+    background-color: #000011;
+}
+
+#sidebar h3 {
+    color: #FFFF00;
+    font-size: 13px;
+    border-bottom: 1px solid #FFFF00;
+    padding-bottom: 4px;
+    text-transform: uppercase;
+}
+
+#sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#sidebar ul li::before {
+    content: "> ";
+    color: #FF0000;
+}
+
+#sidebar ul li a {
+    color: #00FFFF;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+#sidebar ul li a:hover {
+    color: #FFFF00;
+    text-decoration: underline;
+}
+
+#main-content {
+    vertical-align: top;
+    padding: 10px 16px;
+}
+
+.section-box {
+    border: 2px solid #00FF00;
+    margin-bottom: 16px;
+    background-color: #000033;
+}
+
+.section-box .box-title {
+    background-color: #003300;
+    color: #FFFF00;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 4px 8px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #00FF00;
+}
+
+.section-box .box-content {
+    padding: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #CCFFCC;
+}
+
+.qsl-block {
+    border: 3px double #FFFF00;
+    background-color: #001100;
+    padding: 10px;
+    text-align: center;
+    margin: 10px 0;
+    color: #FFFF00;
+    font-size: 13px;
+}
+
+.qsl-block .callsign {
+    font-size: 32px;
+    font-weight: bold;
+    color: #FF6600;
+    letter-spacing: 8px;
+    display: block;
+}
+
+.qsl-block .grid {
+    color: #00FFFF;
+    font-size: 14px;
+}
+
+#footer {
+    background-color: #000011;
+    border-top: 2px solid #00FF00;
+    text-align: center;
+    padding: 10px;
+    font-size: 11px;
+    color: #006600;
+}
+
+#footer a {
+    color: #006600;
+}
+
+.blink {
+    animation: blinker 1s step-start infinite;
+    color: #FF0000;
+    font-weight: bold;
+}
+
+@keyframes blinker {
+    50% { opacity: 0; }
+}
+
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    color: #CCFFCC;
+}
+
+.info-table th {
+    background-color: #003300;
+    color: #FFFF00;
+    padding: 4px 8px;
+    border: 1px solid #00FF00;
+    text-align: left;
+}
+
+.info-table td {
+    padding: 4px 8px;
+    border: 1px solid #004400;
+}
+
+.info-table tr:nth-child(even) {
+    background-color: #000022;
+}
+
+hr {
+    border: none;
+    border-top: 2px dashed #00FF00;
+    margin: 12px 0;
+}
+
+img {
+    border: 2px solid #00FF00;
+}
+
+.center {
+    text-align: center;
+}
+
+.under-construction {
+    text-align: center;
+    padding: 6px;
+    color: #FFFF00;
+    font-size: 12px;
+    font-weight: bold;
+}

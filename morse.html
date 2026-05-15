@@ -1,0 +1,276 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>KI5IZA - Morse Code Translator</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style>
+        .morse-input {
+            background-color: #000022;
+            color: #00FF00;
+            border: 2px solid #00FF00;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 14px;
+            padding: 8px;
+            width: 95%;
+            resize: vertical;
+        }
+        .morse-output {
+            background-color: #001100;
+            color: #FFFF00;
+            border: 2px solid #FFFF00;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 14px;
+            padding: 8px;
+            width: 95%;
+            min-height: 60px;
+            resize: vertical;
+        }
+        .morse-btn {
+            background-color: #003300;
+            color: #00FF00;
+            border: 2px solid #00FF00;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 6px 16px;
+            cursor: pointer;
+            margin: 4px 4px 4px 0;
+        }
+        .morse-btn:hover {
+            background-color: #00FF00;
+            color: #000000;
+        }
+        .morse-ref-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        .morse-ref-table td {
+            padding: 3px 8px;
+            border: 1px solid #004400;
+            color: #CCFFCC;
+            width: 25%;
+        }
+        .morse-ref-table td:nth-child(odd) {
+            color: #FFFF00;
+            font-weight: bold;
+            background-color: #001100;
+        }
+    </style>
+</head>
+<body>
+
+<marquee behavior="scroll" direction="left">
+    *** MORSE CODE TRANSLATOR *** .- -- .- - . ..- .-. / .-. .- -.. .. --- *** CW IS THE ORIGINAL DIGITAL MODE ***
+</marquee>
+
+<table id="main-table" cellpadding="0" cellspacing="0">
+    <tr>
+        <td colspan="2" id="header">
+            <h1>KI5IZA</h1>
+            <h2>:: MORSE CODE TRANSLATOR ::</h2>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2" id="navbar">
+            <a href="index.html">[ HOME ]</a>
+            <a href="about.html">[ ABOUT ]</a>
+            <a href="logbook.html">[ LOGBOOK ]</a>
+            <a href="qsl.html">[ QSL INFO ]</a>
+            <a href="equipment.html">[ EQUIPMENT ]</a>
+            <a href="morse.html">[ MORSE ]</a>
+            <a href="guestbook_view.php">[ GUESTBOOK ]</a>
+            <a href="links.html">[ LINKS ]</a>
+        </td>
+    </tr>
+    <tr>
+        <td id="sidebar">
+            <h3>CW Info</h3>
+            <ul>
+                <li><a href="#">Dit = .</a></li>
+                <li><a href="#">Dah = -</a></li>
+                <li><a href="#">Letter gap = /</a></li>
+                <li><a href="#">Word gap = //</a></li>
+            </ul>
+            <br>
+            <h3>Common Q-Codes</h3>
+            <ul>
+                <li><a href="#">QRZ - Who calls?</a></li>
+                <li><a href="#">QSO - Contact</a></li>
+                <li><a href="#">QSL - Confirmed</a></li>
+                <li><a href="#">QTH - Location</a></li>
+                <li><a href="#">QRM - Interference</a></li>
+                <li><a href="#">QRN - Static</a></li>
+                <li><a href="#">QSB - Fading</a></li>
+                <li><a href="#">QRP - Low power</a></li>
+                <li><a href="#">QRO - High power</a></li>
+                <li><a href="#">73 - Best regards</a></li>
+                <li><a href="#">88 - Love &amp; kisses</a></li>
+            </ul>
+            <br>
+            <h3>Band Conditions</h3>
+            <a href="https://www.hamqsl.com/solar.html" target="_blank">
+                <img src="https://www.hamqsl.com/solar101vhf.php" alt="Solar-Terrestrial Data" style="width:100%; border:1px solid #00FF00;">
+            </a>
+        </td>
+        <td id="main-content">
+
+            <div class="section-box">
+                <div class="box-title">&#187; Text to Morse Code</div>
+                <div class="box-content">
+                    <p style="font-size:12px; color:#AAFFAA;">Enter text below and click Translate:</p>
+                    <textarea class="morse-input" id="textInput" rows="3" placeholder="Type text here... e.g. CQ DE KI5IZA"></textarea>
+                    <br>
+                    <button class="morse-btn" onclick="textToMorse()">[ ENCODE TO MORSE ]</button>
+                    <button class="morse-btn" onclick="clearAll()">[ CLEAR ]</button>
+                    <button class="morse-btn" onclick="playMorse()">[ PLAY CW ]</button>
+                    <br><br>
+                    <p style="font-size:12px; color:#AAFFAA;">Morse output:</p>
+                    <textarea class="morse-output" id="morseOutput" rows="3" readonly></textarea>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <div class="box-title">&#187; Morse Code to Text</div>
+                <div class="box-content">
+                    <p style="font-size:12px; color:#AAFFAA;">
+                        Enter morse code below (use . and - for dit/dah, space between letters, / between words):
+                    </p>
+                    <textarea class="morse-input" id="morseInput" rows="3" placeholder="e.g. -.-. --.- / -.. . / -.- .. ..... .. --.. .-"></textarea>
+                    <br>
+                    <button class="morse-btn" onclick="morseToText()">[ DECODE MORSE ]</button>
+                    <button class="morse-btn" onclick="clearDecode()">[ CLEAR ]</button>
+                    <br><br>
+                    <p style="font-size:12px; color:#AAFFAA;">Decoded text:</p>
+                    <textarea class="morse-output" id="textOutput" rows="3" readonly></textarea>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <div class="box-title">&#187; Morse Code Reference Chart</div>
+                <div class="box-content">
+                    <table class="morse-ref-table">
+                        <tr><td>A</td><td>.-</td><td>B</td><td>-...</td></tr>
+                        <tr><td>C</td><td>-.-.</td><td>D</td><td>-..</td></tr>
+                        <tr><td>E</td><td>.</td><td>F</td><td>..-.</td></tr>
+                        <tr><td>G</td><td>--.</td><td>H</td><td>....</td></tr>
+                        <tr><td>I</td><td>..</td><td>J</td><td>.---</td></tr>
+                        <tr><td>K</td><td>-.-</td><td>L</td><td>.-..</td></tr>
+                        <tr><td>M</td><td>--</td><td>N</td><td>-.</td></tr>
+                        <tr><td>O</td><td>---</td><td>P</td><td>.--.</td></tr>
+                        <tr><td>Q</td><td>--.-</td><td>R</td><td>.-.</td></tr>
+                        <tr><td>S</td><td>...</td><td>T</td><td>-</td></tr>
+                        <tr><td>U</td><td>..-</td><td>V</td><td>...-</td></tr>
+                        <tr><td>W</td><td>.--</td><td>X</td><td>-..-</td></tr>
+                        <tr><td>Y</td><td>-.--</td><td>Z</td><td>--..</td></tr>
+                        <tr><td>0</td><td>-----</td><td>1</td><td>.----</td></tr>
+                        <tr><td>2</td><td>..---</td><td>3</td><td>...--</td></tr>
+                        <tr><td>4</td><td>....-</td><td>5</td><td>.....</td></tr>
+                        <tr><td>6</td><td>-....</td><td>7</td><td>--...</td></tr>
+                        <tr><td>8</td><td>---..</td><td>9</td><td>----.</td></tr>
+                        <tr><td>.</td><td>.-.-.-</td><td>,</td><td>--..--</td></tr>
+                        <tr><td>?</td><td>..--..</td><td>/</td><td>-..-.</td></tr>
+                        <tr><td>AR</td><td>.-.-.</td><td>SK</td><td>...-.-</td></tr>
+                        <tr><td>BT</td><td>-...-</td><td>KN</td><td>-.--.</td></tr>
+                    </table>
+                </div>
+            </div>
+
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2" id="footer">
+            <p>&copy; 2020&ndash;2026 KI5IZA.COM &nbsp;|&nbsp; <a href="mailto:zmontoya94@gmail.com">Contact</a></p>
+            <p style="font-size:10px;">Best viewed in Internet Explorer 6.0 at 800x600 resolution</p>
+        </td>
+    </tr>
+</table>
+
+<script>
+    const MORSE_MAP = {
+        'A':'.-','B':'-...','C':'-.-.','D':'-..','E':'.','F':'..-.','G':'--.','H':'....','I':'..','J':'.---',
+        'K':'-.-','L':'.-..','M':'--','N':'-.','O':'---','P':'.--.','Q':'--.-','R':'.-.','S':'...','T':'-',
+        'U':'..-','V':'...-','W':'.--','X':'-..-','Y':'-.--','Z':'--..',
+        '0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....',
+        '6':'-....','7':'--...','8':'---..','9':'----.',
+        '.':'.-.-.-',',':'--..--','?':'..--..','!':'-.-.--','/':'-..-.','@':'.--.-.','=':'-...-'
+    };
+
+    const REVERSE_MAP = {};
+    for (const [k, v] of Object.entries(MORSE_MAP)) REVERSE_MAP[v] = k;
+
+    function textToMorse() {
+        const text = document.getElementById('textInput').value.toUpperCase();
+        const result = text.split('').map(ch => {
+            if (ch === ' ') return '/';
+            return MORSE_MAP[ch] || '?';
+        }).join(' ');
+        document.getElementById('morseOutput').value = result;
+    }
+
+    function morseToText() {
+        const morse = document.getElementById('morseInput').value.trim();
+        const words = morse.split(' / ');
+        const result = words.map(word => {
+            return word.split(' ').map(code => REVERSE_MAP[code] || '?').join('');
+        }).join(' ');
+        document.getElementById('textOutput').value = result;
+    }
+
+    function clearAll() {
+        document.getElementById('textInput').value = '';
+        document.getElementById('morseOutput').value = '';
+    }
+
+    function clearDecode() {
+        document.getElementById('morseInput').value = '';
+        document.getElementById('textOutput').value = '';
+    }
+
+    // Web Audio API CW player
+    function playMorse() {
+        const morse = document.getElementById('morseOutput').value;
+        if (!morse) { textToMorse(); }
+        const code = document.getElementById('morseOutput').value;
+        if (!code) return;
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) { alert('Web Audio not supported in this browser.'); return; }
+        const ctx = new AudioCtx();
+        const wpm = 15;
+        const dit = 1.2 / wpm;
+        let t = ctx.currentTime + 0.1;
+
+        function beep(duration) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.frequency.value = 600;
+            osc.type = 'sine';
+            gain.gain.setValueAtTime(0, t);
+            gain.gain.linearRampToValueAtTime(0.5, t + 0.005);
+            gain.gain.setValueAtTime(0.5, t + duration - 0.005);
+            gain.gain.linearRampToValueAtTime(0, t + duration);
+            osc.start(t);
+            osc.stop(t + duration);
+            t += duration + dit; // inter-element gap
+        }
+
+        for (const token of code.split(' ')) {
+            if (token === '/') {
+                t += dit * 4; // word gap (7 total - 3 already added)
+            } else {
+                for (const sym of token) {
+                    if (sym === '.') beep(dit);
+                    else if (sym === '-') beep(dit * 3);
+                }
+                t += dit * 2; // inter-letter gap (3 total - 1 already added)
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Runtime data (created by PHP on the server)
+data/
+data/counter.txt
+data/guestbook.json
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Environment / secrets (if ever added)
+.env
+.env.*
+*.key
+*.pem
+
+# Logs
+*.log
